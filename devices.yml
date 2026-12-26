@@ -859,7 +859,7 @@ devices:
   android_version: android16
   kernel_version: '6.12'
   os_version: A16
-  overides:
+  overrides:
     uname: "5-g844001fb8721-ab14552068-4k"
 - model: OP-N6
   soc: dimensity6100plus
@@ -1301,5 +1301,5 @@ devices:
   android_version: android16
   kernel_version: '6.12'
   os_version: A16
-  overides:
+  overrides:
     uname: "5-g844001fb8721-ab14552068-4k"
