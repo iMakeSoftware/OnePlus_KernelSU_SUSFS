@@ -2190,6 +2190,24 @@ runs:
         echo "Disabling GPUEB for MTK kernel 5.10"
         sed -i '/obj-y.*gpueb/d' "$COMMON_KERNEL_FOLDER/drivers/gpu/mediatek/Makefile"
 
+    - name: Apply Fake config.gz patch
+      shell: bash
+      run: |
+        set -euo pipefail
+        echo "::group::Applying Fake config.gz patch"
+        cd "$COMMON_KERNEL_FOLDER"
+        patch -p1 < "$KERNEL_PATCHES_FOLDER/common/fake_config.patch"
+
+        OPTIONS=()
+                                                                                        -        if [ "$OP_BBR" = "true" ] || [ "$OP_BBR3" = "true" ]; then                      -          OPTIONS+=("CONFIG_TCP_CONG_ADVANCED")                                         -        fi                                                                              -                                                                                        -        if [ "$OP_IP_SET" = "true" ]; then                                              -          OPTIONS+=("CONFIG_IP6_NF_NAT")
+        fi
+
+        CONFIG_STRING="${OPTIONS[*]}"
+        echo "CONFIG_FAKE_DISABLE=${CONFIG_STRING}" >> $GITHUB_ENV
+        echo "::endgroup::"
+        echo "✅ Applied Fake config.gz patch"
+
+
     - name: Disable Vendor / Kernel Modules
       shell: bash
       run: |
