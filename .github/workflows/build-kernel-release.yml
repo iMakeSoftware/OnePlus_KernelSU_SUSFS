@@ -672,7 +672,7 @@ jobs:
   prepare_upstream_sources:
     name: Prepare upstream patch sources (download once)
     needs: set-op-model
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       # Download kernel_patches and each active SUSFS branch ONCE for the whole
